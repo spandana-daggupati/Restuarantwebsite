@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Menu - TastyBites Restaurant</title>
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+background-image:url("https://img.freepik.com/free-vector/blackboard-restaurant-menu_1048-1211.jpg?semt=ais_hybrid");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+}
+
+header{
+text-align:center;
+background:#ff6b6b;
+color:white;
+padding:20px;
+}
+
+.menu-bar{
+background:#333;
+}
+
+.menu-bar ul{
+display:flex;
+justify-content:center;
+list-style:none;
+margin:0;
+padding:10px;
+}
+
+.menu-bar li{
+margin:0 20px;
+}
+
+.menu-bar a{
+color:white;
+text-decoration:none;
+font-size:18px;
+}
+
+.container{
+display:flex;
+justify-content:space-around;
+padding:40px;
+}
+
+.menu{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.card img{
+width:150px;
+height:100px;
+object-fit:cover;
+border-radius:8px;
+}
+
+.price{
+color:#ff6b6b;
+font-weight:bold;
+}
+
+button{
+background:#ff6b6b;
+color:white;
+border:none;
+padding:8px 15px;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff3b3b;
+}
+
+.cart{
+background:white;
+padding:20px;
+border-radius:10px;
+width:250px;
+height:fit-content;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+footer{
+text-align:center;
+background:#333;
+color:white;
+padding:15px;
+margin-top:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>🍴 TastyBites Restaurant</h1>
+<p>Order Delicious Food Online</p>
+</header>
+
+<nav class="menu-bar">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="menu.html">Menu</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+
+<div class="container">
+
+<div class="menu">
+
+<div class="card">
+<img src="https://cdn.pixabay.com/photo/2020/05/17/04/22/pizza-5179939_1280.jpg"width="200">
+<h3>Pizza</h3>
+<p class="price">₹250</p>
+<button onclick="addToCart('Pizza',250)">Add</button>
+</div>
+
+<div class="card">
+<img src="https://cdn.pixabay.com/photo/2022/08/31/10/17/burger-7422970_1280.jpg"width="200">
+<h3>Burger</h3>
+<p class="price">₹150</p>
+<button onclick="addToCart('Burger',150)">Add</button>
+</div>
+
+<div class="card">
+<img src="https://cdn.pixabay.com/photo/2022/09/24/07/31/pasta-7475756_1280.jpg"width="200">
+<h3>Pasta</h3>
+<p class="price">₹200</p>
+<button onclick="addToCart('Pasta',200)">Add</button>
+</div>
+
+<div class="card">
+<img src="https://tse2.mm.bing.net/th/id/OIP.0csI89pXHQSxumqiZz_tIwHaE8?pid=Api&P=0&h=180"width="200">
+<h3>Biryani</h3>
+<p class="price">₹300</p>
+<button onclick="addToCart('Biryani',300)">Add</button>
+</div>
+
+<div class="card">
+<img src="https://theflavoursofkitchen.com/wp-content/uploads/2021/08/Chicken-65-3-scaled.jpg"width="200">
+<h3>Chicken 65</h3>
+<p class="price">₹599</p>
+<button onclick="addToCart('Chicken65',599)">Add</button>
+</div>
+
+<div class="card">
+<img src="https://cookingwithrachel.com/wp-content/uploads/2025/09/brownies-aesthetic-recipe-before_storing.png"width="200">
+<h3>Brownie</h3>
+<p class="price">₹400</p>
+<button onclick="addToCart('Brownie',400)">Add</button>
+</div>
+
+<div class="card">
+<img src="https://img.freepik.com/premium-photo/product-shots-waffles-high-quality-4k-ultra-hd_670382-121968.jpg?w=2000"width="200">
+<h3>Waffle</h3>
+<p class="price">₹500</p>
+<button onclick="addToCart('Waffle',500)">Add</button>
+</div>
+
+<div class="card">
+<img src="https://www.spicypunch.com/wp-content/uploads/2021/05/chicken-momos-recipe-1.jpg"width="200">
+<h3>Steamed Momo</h3>
+<p class="price">₹200</p>
+<button onclick="addToCart('Steamed Momo',200)">Add</button>
+</div>
+
+<div class="card">
+<img src="https://tse4.mm.bing.net/th/id/OIP.jIDjErblqkBSRYQi5Gi4RwHaFh?pid=Api&P=0&h=180"width="200">
+<h3>Fried Momo</h3>
+<p class="price">₹290</p>
+<button onclick="addToCart('Fried Momo',290)">Add</button>
+</div>
+
+</div>
+
+<div class="cart">
+
+<h2>🛒 Your Cart</h2>
+
+<ul id="cartItems"></ul>
+
+<p id="total">Total: ₹0</p>
+
+<button onclick="placeOrder()">Place Order</button>
+
+</div>
+
+</div>
+
+<footer>
+<h3>Contact Us</h3>
+<p>Owner: Spandana</p>
+<p>Email: Spandana@email.com</p>
+<p>Phone: +91 9876543210</p>
+</footer>
+
+<script>
+
+let total=0;
+
+function addToCart(item,price){
+
+let list=document.getElementById("cartItems");
+
+let li=document.createElement("li");
+
+li.textContent=item+" - ₹"+price;
+
+list.appendChild(li);
+
+total+=price;
+
+document.getElementById("total").innerText="Total: ₹"+total;
+
+}
+
+function placeOrder(){
+
+if(total==0){
+alert("Your cart is empty!");
+}
+else{
+alert("Thank you for ordering! Your total bill is ₹"+total);
+location.reload();
+}
+
+}
+
+</script>
+
+</body>
+</html>
